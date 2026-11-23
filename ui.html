@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoftTrick • v1.1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0e14;
+      --bg-panel: #11151e;
+      --bg-card: #151a24;
+      --bg-input: #0d1118;
+      --border-color: #212836;
+      --border-highlight: #323c52;
+      --text-primary: #f0f4f8;
+      --text-secondary: #8a94a6;
+      --text-muted: #566074;
+      --accent-white: #ffffff;
+      --accent-green: #22c55e;
+      --accent-glow: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Kanit', sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px;
+    }
+
+    /* Top Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, #262c3a, #12161f);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .brand-logo::after {
+      content: 'S';
+      background: linear-gradient(135deg, #fff 0%, #38bdf8 60%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #131822;
+      border: 1px solid var(--border-color);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #d1d9e6;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+      transition: all 0.25s ease;
+    }
+
+    .status-pill.active .status-dot {
+      background: var(--accent-green);
+      box-shadow: 0 0 12px 3px rgba(34, 197, 94, 0.85);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      background: #131822;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0b0e14;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.25);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #131822;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+      border-color: #ef4444;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 205px 1fr 295px;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      justify-content: space-between;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      margin: 4px 0 12px 8px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item.active {
+      background: #171d29;
+      color: #ffffff;
+      border: 1px dashed #333e54;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+    }
+
+    .profile-card {
+      background: linear-gradient(180deg, #1a202c 0%, #121620 100%);
+      border: 1px solid #262f42;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+    }
+
+    .avatar-status {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      border: 2px solid #151a24;
+    }
+
+    .profile-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .badge-default {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #141923;
+      border: 1px solid #384359;
+      color: #e2e8f0;
+      letter-spacing: 0.4px;
+    }
+
+    .expiry-box {
+      background: #10141d;
+      border: 1px solid #1e2534;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .expiry-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .expiry-header .label {
+      color: var(--text-muted);
+    }
+
+    .expiry-header .status {
+      color: var(--accent-green);
+    }
+
+    .expiry-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+    }
+
+    .expiry-bar {
+      width: 100%;
+      height: 3px;
+      background: #232a3b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .expiry-fill {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+
+    /* Center Column */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* Top Toggle Bar */
+    .toggle-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-outline-toggle {
+      padding: 10px 22px;
+      border-radius: 11px;
+      background: #161b26;
+      border: 1.5px solid #cbd5e1;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-toggle.active {
+      background: #ffffff;
+      color: #0b0e14;
+      border-color: #ffffff;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .toggle-title h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .toggle-title p {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Pill Switch */
+    .switch {
+      width: 56px;
+      height: 30px;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.25s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .switch-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #11151e;
+      transform: translateX(26px);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s;
+    }
+
+    .switch.on {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+    }
+
+    .switch.on .switch-knob {
+      background: #ffffff;
+      transform: translateX(26px);
+    }
+
+    .switch.off {
+      background: #e2e8f0;
+    }
+
+    .switch.off .switch-knob {
+      background: #141923;
+      transform: translateX(0px);
+    }
+
+    .hotkey-btn {
+      padding: 9px 20px;
+      border-radius: 10px;
+      background: #151a24;
+      border: 1px solid #283042;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 82px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .hotkey-btn:hover, .hotkey-btn.listening {
+      border-color: #ffffff;
+      background: #1e2534;
+    }
+
+    /* Sliders Card */
+    .sliders-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slider-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #181e2a;
+      border: 1px solid #262f40;
+      color: #cbd5e1;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .step-btn:hover {
+      background: #252e40;
+      color: #ffffff;
+      border-color: #3b4861;
+    }
+
+    .val-box {
+      background: #0c0f16;
+      border: 1px solid #1b2230;
+      border-radius: 7px;
+      padding: 5px 12px;
+      min-width: 68px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Custom Range Input */
+    .range-wrap {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #232a38;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #dfe7f2;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+      cursor: grab;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.12);
+    }
+
+    /* Bottom Slots Card */
+    .slots-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slots-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slot-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .slot-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      min-width: 62px;
+    }
+
+    .slot-name-input {
+      background: #0d1118;
+      border: 1px solid #222938;
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      width: 210px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .slot-name-input:focus {
+      border-color: #4b5a78;
+    }
+
+    .slot-io-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-io {
+      padding: 7px 15px;
+      border-radius: 8px;
+      background: #171c28;
+      border: 1px solid #283044;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-io:hover {
+      background: #22293a;
+      color: #ffffff;
+      border-color: #3d4966;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+    }
+
+    .slot-btn {
+      padding: 10px 0;
+      border-radius: 9px;
+      background: #151a24;
+      border: 1px solid #232a3a;
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slot-btn:hover {
+      border-color: #3b465e;
+      color: #ffffff;
+    }
+
+    .slot-btn.active {
+      background: #ffffff;
+      color: #0b0e14;
+      border-color: #ffffff;
+      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Right Radar Panel */
+    .radar-panel {
+      justify-content: space-between;
+    }
+
+    .radar-header .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .radar-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .radar-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .radar-circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #141923 0%, #0d1118 75%);
+      border: 1.5px solid #2e374a;
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.07), inset 0 0 25px rgba(0, 0, 0, 0.7);
+      position: relative;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .radar-ring.r1 {
+      width: 55px;
+      height: 55px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .radar-ring.r2 {
+      width: 110px;
+      height: 110px;
+      border: 1px dashed rgba(255, 255, 255, 0.11);
+    }
+
+    .radar-ring.r3 {
+      width: 165px;
+      height: 165px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .radar-axis-x {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .radar-axis-y {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .radar-center-cross {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      font-weight: 400;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .radar-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid rgba(15, 20, 30, 0.9);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 16px 4px rgba(255, 255, 255, 0.75);
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 68%;
+      cursor: grab;
+      pointer-events: none;
+    }
+
+    .radar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .axis-readout {
+      background: #141923;
+      border: 1px solid #202736;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      text-align: center;
+    }
+
+    .axis-divider {
+      width: 1px;
+      height: 28px;
+      background: #232b3c;
+    }
+
+    .axis-col span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .axis-col strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .radar-actions {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      padding: 13px 0;
+      border-radius: 11px;
+      background: #181e2a;
+      border: 1px solid #273042;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: #222a3a;
+      color: #ffffff;
+    }
+
+    .btn-save {
+      padding: 13px 0;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #ffffff;
+      color: #0b0e14;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-save:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-save:active {
+      transform: translateY(0);
+    }
+
+    /* Tab Views for Settings & Guide */
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    .settings-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #151a24;
+      border: 1px solid #222938;
+      border-radius: 12px;
+    }
+
+    .setting-row h4 {
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .setting-row p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #ffffff;
+      color: #0b0e14;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <div class="brand-text">
+        <h1>SoftTrick</h1>
+        <p>SoftTrick Studio • v1.1.0</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">SYSTEM READY</span>
+      </div>
+
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnLangTha" onclick="setLang('th')">THA</button>
+        <button class="lang-btn" id="btnLangEng" onclick="setLang('en')">ENG</button>
+      </div>
+
+      <button class="close-btn" title="Close" onclick="closeApp()">✕</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-grid">
+    <!-- Left Navigation Sidebar -->
+    <aside class="panel sidebar">
+      <div>
+        <div class="nav-label" data-i18n="nav_title">NAVIGATION</div>
+        <div class="nav-list">
+          <button class="nav-item active" onclick="switchTab('recoil', this)">
+            <span class="nav-icon">⊕</span>
+            <span data-i18n="nav_recoil">ควบคุมรีคอยส์</span>
+          </button>
+          <button class="nav-item" onclick="switchTab('settings', this)">
+            <span class="nav-icon">⚙</span>
+            <span data-i18n="nav_settings">ตั้งค่าระบบ</span>
+          </button>
+          <button class="nav-item" onclick="switchTab('guide', this)">
+            <span class="nav-icon">?</span>
+            <span data-i18n="nav_guide">คู่มือการใช้งาน</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="avatar-circle">
+            1
+            <span class="avatar-status"></span>
+          </div>
+          <div class="profile-info">
+            <h4>12</h4>
+            <span class="badge-default">★ DEFAULT</span>
+          </div>
+        </div>
+        <div class="expiry-box">
+          <div class="expiry-header">
+            <span class="label">EXPIRES</span>
+            <span class="status">ACTIVE</span>
+          </div>
+          <div class="expiry-date">LIFETIME • NO LOGIN</div>
+          <div class="expiry-bar">
+            <div class="expiry-fill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Column: Tab 1 (Recoil Control) -->
+    <main class="tab-view active" id="tab-recoil">
+      <!-- Toggle Header Card -->
+      <div class="toggle-card">
+        <div class="toggle-left">
+          <button class="btn-outline-toggle" id="btnQuickToggle" onclick="toggleSystem()" data-i18n="btn_toggle">ปิด / เปิด</button>
+          <div class="toggle-title">
+            <h3 data-i18n="sys_title">ระบบลดแรงดีด</h3>
+            <p data-i18n="sys_desc">กดปุ่มหรือใช้คีย์ลัดเพื่อสลับ</p>
+          </div>
+        </div>
+        <div class="toggle-right">
+          <button class="btn-io" id="adsQuickBtn" onclick="toggleAdsMode()" title="สลับโหมดคลิกซ้ายเดี่ยว / คลิกขวา+คลิกซ้าย">โหมด: คลิกซ้ายดึงทันที</button>
+          <div class="switch off" id="mainSwitch" onclick="toggleSystem()">
+            <div class="switch-knob"></div>
+          </div>
+          <button class="hotkey-btn" id="hotkeyBtn" onclick="startListeningHotkey()">Home</button>
+        </div>
+      </div>
+
+      <!-- Sliders Card -->
+      <div class="sliders-card">
+        <div class="section-subtitle" data-i18n="tune_subtitle">ปรับจูนแรงดึงและจังหวะ</div>
+
+        <!-- Horizontal X -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <div class="slider-label">
+              <span>↔</span>
+              <span data-i18n="lbl_x">แรงดึงแนวนอน (Horizontal X)</span>
+            </div>
+            <div class="slider-controls">
+              <button class="step-btn" onclick="stepValue('x', -1)">-</button>
+              <div class="val-box" id="valBoxX">0 px</div>
+              <button class="step-btn" onclick="stepValue('x', 1)">+</button>
+            </div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sliderX" min="-50" max="50" value="0" oninput="onSliderChange()" />
+          </div>
+        </div>
+
+        <!-- Vertical Y -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <div class="slider-label">
+              <span>↕</span>
+              <span data-i18n="lbl_y">แรงดึงแนวตั้ง (Vertical Y)</span>
+            </div>
+            <div class="slider-controls">
+              <button class="step-btn" onclick="stepValue('y', -1)">-</button>
+              <div class="val-box" id="valBoxY">70 px</div>
+              <button class="step-btn" onclick="stepValue('y', 1)">+</button>
+            </div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sliderY" min="0" max="150" value="70" oninput="onSliderChange()" />
+          </div>
+        </div>
+
+        <!-- Tick Rate -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <div class="slider-label">
+              <span>⏱</span>
+              <span data-i18n="lbl_tick">ความถี่รอบส่งข้อมูล (Tick Rate)</span>
+            </div>
+            <div class="slider-controls">
+              <button class="step-btn" onclick="stepValue('tick', -1)">-</button>
+              <div class="val-box" id="valBoxTick">10 ms</div>
+              <button class="step-btn" onclick="stepValue('tick', 1)">+</button>
+            </div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sliderTick" min="1" max="50" value="10" oninput="onSliderChange()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset Slots Card -->
+      <div class="slots-card">
+        <div class="slots-top">
+          <div class="slot-title-group">
+            <span class="slot-label" id="slotLabel">SLOT X1</span>
+            <input type="text" class="slot-name-input" id="slotNameInput" value="M416 RedDot" oninput="onSlotNameChange()" />
+          </div>
+          <div class="slot-io-btns">
+            <button class="btn-io" onclick="importConfig()">Import</button>
+            <button class="btn-io" onclick="exportConfig()">Export</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="handleImportFile(event)" />
+          </div>
+        </div>
+
+        <div class="slots-grid" id="slotsGrid">
+          <button class="slot-btn active" onclick="selectSlot(0)">X1</button>
+          <button class="slot-btn" onclick="selectSlot(1)">X2</button>
+          <button class="slot-btn" onclick="selectSlot(2)">X3</button>
+          <button class="slot-btn" onclick="selectSlot(3)">X4</button>
+          <button class="slot-btn" onclick="selectSlot(4)">X5</button>
+          <button class="slot-btn" onclick="selectSlot(5)">X6</button>
+          <button class="slot-btn" onclick="selectSlot(6)">X7</button>
+          <button class="slot-btn" onclick="selectSlot(7)">X8</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Center Column: Tab 2 (Settings) -->
+    <main class="tab-view" id="tab-settings">
+      <div class="settings-box">
+        <h3 style="font-size:16px;" data-i18n="nav_settings">ตั้งค่าระบบ</h3>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_ads_title">ทำงานเฉพาะตอนคลิกขวาเล็ง (ADS Mode)</h4>
+            <p data-i18n="set_ads_desc">ดึงเมาส์ลงเฉพาะเมื่อกดคลิกขวาค้างพร้อมคลิกซ้ายยิง</p>
+          </div>
+          <div class="switch on" id="adsSwitch" onclick="toggleAdsMode()">
+            <div class="switch-knob"></div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_sound_title">เสียงแจ้งเตือนเมื่อเปิด/ปิด</h4>
+            <p data-i18n="set_sound_desc">ส่งเสียงสัญญาณสั้นๆ เมื่อกดคีย์ลัดสลับสถานะ</p>
+          </div>
+          <div class="switch on" id="soundSwitch" onclick="toggleSoundMode()">
+            <div class="switch-knob"></div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4>สถานะการเชื่อมต่อ Backend (Win32 SendInput)</h4>
+            <p id="backendStatusDesc">พร้อมทำงานแบบไม่ต้อง Login (Standalone Mode)</p>
+          </div>
+          <span class="badge-default" style="padding:6px 10px;font-size:11px;color:#22c55e;border-color:#22c55e;">CONNECTED</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Center Column: Tab 3 (Guide) -->
+    <main class="tab-view" id="tab-guide">
+      <div class="settings-box" style="line-height:1.7;font-size:13.5px;color:#cbd5e1;">
+        <h3 style="font-size:16px;color:#fff;" data-i18n="nav_guide">คู่มือการใช้งาน</h3>
+        <p>1. <strong>สลับเปิด/ปิดระบบ:</strong> กดปุ่ม <code>ปิด / เปิด</code> บนหน้าจอ หรือกดปุ่มคีย์ลัด <code>Home</code> (สามารถคลิกที่ปุ่ม Home เพื่อเปลี่ยนเป็นปุ่มอื่นได้)</p>
+        <p>2. <strong>ปรับแรงดึงแนวนอน (X) และแนวตั้ง (Y):</strong> เลื่อนแถบสไลเดอร์ หรือคลิกลากจุดสีขาวในวงกลม <strong>INTERACTIVE RADAR</strong> ด้านขวามือ</p>
+        <p>3. <strong>ความถี่รอบส่งข้อมูล (Tick Rate):</strong> ค่ายิ่งน้อย เมาส์ยิ่งดึงเนียนและถี่ขึ้น (ค่าแนะนำ 8 - 12 ms)</p>
+        <p>4. <strong>สล็อตบันทึกค่า (X1 - X8):</strong> เลือกสล็อตสำหรับปืนแต่ละกระบอก ตั้งชื่อ แล้วกดปุ่ม <strong>บันทึกค่า</strong></p>
+      </div>
+    </main>
+
+    <!-- Right Panel: Interactive Radar -->
+    <aside class="panel radar-panel">
+      <div class="radar-header">
+        <div class="tag">INTERACTIVE RADAR</div>
+        <h3 data-i18n="radar_title">คลิกลากจุดเพื่อตั้งค่า X/Y</h3>
+      </div>
+
+      <div class="radar-container">
+        <div class="radar-circle" id="radarCircle">
+          <div class="radar-ring r1"></div>
+          <div class="radar-ring r2"></div>
+          <div class="radar-ring r3"></div>
+          <div class="radar-axis-x"></div>
+          <div class="radar-axis-y"></div>
+          <div class="radar-center-cross">+</div>
+          <div class="radar-dot" id="radarDot"></div>
+        </div>
+      </div>
+
+      <div class="radar-footer">
+        <div class="axis-readout">
+          <div class="axis-col">
+            <span>AXIS X</span>
+            <strong id="readoutX">0 px</strong>
+          </div>
+          <div class="axis-divider"></div>
+          <div class="axis-col">
+            <span>AXIS Y</span>
+            <strong id="readoutY">70 px</strong>
+          </div>
+        </div>
+
+        <div class="radar-actions">
+          <button class="btn-reset" onclick="resetCurrentSlot()" data-i18n="btn_reset">รีเซ็ต</button>
+          <button class="btn-save" onclick="saveConfig()" data-i18n="btn_save">บันทึกค่า</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toastMsg">บันทึกการตั้งค่าเรียบร้อยแล้ว</div>
+
+  <script>
+    const defaultSlots = [
+      { name: "M416 RedDot", x: 0, y: 70, tick: 10 },
+      { name: "AKM RedDot", x: 1, y: 85, tick: 10 },
+      { name: "Beryl M762", x: 0, y: 95, tick: 9 },
+      { name: "AUG A3", x: 0, y: 65, tick: 10 },
+      { name: "SCAR-L", x: 0, y: 62, tick: 11 },
+      { name: "M416 Scope X3", x: 0, y: 115, tick: 8 },
+      { name: "M416 Scope X4", x: 0, y: 130, tick: 8 },
+      { name: "Custom Slot 8", x: 0, y: 50, tick: 10 }
+    ];
+
+    let state = {
+      enabled: false,
+      hotkey: "Home",
+      activeSlot: 0,
+      requireAds: false,
+      soundEnabled: true,
+      lang: "th",
+      slots: JSON.parse(localStorage.getItem("maddox_slots")) || JSON.parse(JSON.stringify(defaultSlots))
+    };
+
+    let listeningHotkey = false;
+
+    const i18n = {
+      th: {
+        nav_title: "NAVIGATION",
+        nav_recoil: "ควบคุมรีคอยส์",
+        nav_settings: "ตั้งค่าระบบ",
+        nav_guide: "คู่มือการใช้งาน",
+        btn_toggle: "ปิด / เปิด",
+        sys_title: "ระบบลดแรงดีด",
+        sys_desc: "กดปุ่มหรือใช้คีย์ลัดเพื่อสลับ",
+        tune_subtitle: "ปรับจูนแรงดึงและจังหวะ",
+        lbl_x: "แรงดึงแนวนอน (Horizontal X)",
+        lbl_y: "แรงดึงแนวตั้ง (Vertical Y)",
+        lbl_tick: "ความถี่รอบส่งข้อมูล (Tick Rate)",
+        radar_title: "คลิกลากจุดเพื่อตั้งค่า X/Y",
+        btn_reset: "รีเซ็ต",
+        btn_save: "บันทึกค่า",
+        set_ads_title: "ทำงานเฉพาะตอนคลิกขวาเล็ง (ADS Mode)",
+        set_ads_desc: "ดึงเมาส์ลงเฉพาะเมื่อกดคลิกขวาค้างพร้อมคลิกซ้ายยิง",
+        set_sound_title: "เสียงแจ้งเตือนเมื่อเปิด/ปิด",
+        set_sound_desc: "ส่งเสียงสัญญาณสั้นๆ เมื่อกดคีย์ลัดสลับสถานะ"
+      },
+      en: {
+        nav_title: "NAVIGATION",
+        nav_recoil: "Recoil Control",
+        nav_settings: "System Settings",
+        nav_guide: "User Guide",
+        btn_toggle: "ON / OFF",
+        sys_title: "Recoil Control System",
+        sys_desc: "Click button or press hotkey to toggle",
+        tune_subtitle: "Fine-tune Pull & Timing",
+        lbl_x: "Horizontal Pull (Horizontal X)",
+        lbl_y: "Vertical Pull (Vertical Y)",
+        lbl_tick: "Update Frequency (Tick Rate)",
+        radar_title: "Drag point to set X/Y",
+        btn_reset: "Reset",
+        btn_save: "Save Config",
+        set_ads_title: "Require Right-Click ADS",
+        set_ads_desc: "Only pull mouse when holding Right-Click + Left-Click",
+        set_sound_title: "Toggle Sound Beep",
+        set_sound_desc: "Play a short audio cue when toggling via hotkey"
+      }
+    };
+
+    function updateRangeFill(el) {
+      const min = parseFloat(el.min);
+      const max = parseFloat(el.max);
+      const val = parseFloat(el.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.background = `linear-gradient(90deg, #ffffff ${pct}%, #232a38 ${pct}%)`;
+    }
+
+    function renderUI() {
+      const slot = state.slots[state.activeSlot];
+
+      // Toggle state
+      const mainSwitch = document.getElementById("mainSwitch");
+      const btnQuickToggle = document.getElementById("btnQuickToggle");
+      const statusPill = document.getElementById("statusPill");
+      const statusText = document.getElementById("statusText");
+
+      if (state.enabled) {
+        mainSwitch.className = "switch on";
+        btnQuickToggle.classList.add("active");
+        statusPill.classList.add("active");
+        statusText.textContent = "SYSTEM ACTIVE";
+      } else {
+        mainSwitch.className = "switch off";
+        btnQuickToggle.classList.remove("active");
+        statusPill.classList.remove("active");
+        statusText.textContent = "SYSTEM READY";
+      }
+
+      document.getElementById("hotkeyBtn").textContent = listeningHotkey ? "Press Key..." : state.hotkey;
+
+      // Sliders
+      const sX = document.getElementById("sliderX");
+      const sY = document.getElementById("sliderY");
+      const sTick = document.getElementById("sliderTick");
+
+      sX.value = slot.x;
+      sY.value = slot.y;
+      sTick.value = slot.tick;
+
+      updateRangeFill(sX);
+      updateRangeFill(sY);
+      updateRangeFill(sTick);
+
+      document.getElementById("valBoxX").textContent = `${slot.x} px`;
+      document.getElementById("valBoxY").textContent = `${slot.y} px`;
+      document.getElementById("valBoxTick").textContent = `${slot.tick} ms`;
+
+      document.getElementById("readoutX").textContent = `${slot.x} px`;
+      document.getElementById("readoutY").textContent = `${slot.y} px`;
+
+      // Slot info
+      document.getElementById("slotLabel").textContent = `SLOT X${state.activeSlot + 1}`;
+      document.getElementById("slotNameInput").value = slot.name;
+
+      const slotBtns = document.querySelectorAll("#slotsGrid .slot-btn");
+      slotBtns.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === state.activeSlot);
+      });
+
+      // Radar dot position
+      // X: -50..50 maps to 12%..88% (center 50%)
+      // Y: 0..150 maps to 50%..88% (or -150..150 around center; in screenshot 0,70 is slightly below center)
+      const normX = 50 + (slot.x / 50) * 38;
+      const normY = 50 + (slot.y / 150) * 38;
+      const dot = document.getElementById("radarDot");
+      dot.style.left = `${Math.max(10, Math.min(90, normX))}%`;
+      dot.style.top = `${Math.max(10, Math.min(90, normY))}%`;
+
+      syncBackend();
+    }
+
+    function onSliderChange() {
+      const slot = state.slots[state.activeSlot];
+      slot.x = parseInt(document.getElementById("sliderX").value, 10);
+      slot.y = parseInt(document.getElementById("sliderY").value, 10);
+      slot.tick = parseInt(document.getElementById("sliderTick").value, 10);
+      renderUI();
+    }
+
+    function stepValue(field, delta) {
+      const slot = state.slots[state.activeSlot];
+      if (field === 'x') slot.x = Math.max(-50, Math.min(50, slot.x + delta));
+      if (field === 'y') slot.y = Math.max(0, Math.min(150, slot.y + delta));
+      if (field === 'tick') slot.tick = Math.max(1, Math.min(50, slot.tick + delta));
+      renderUI();
+    }
+
+    function selectSlot(idx) {
+      state.activeSlot = idx;
+      renderUI();
+    }
+
+    function onSlotNameChange() {
+      state.slots[state.activeSlot].name = document.getElementById("slotNameInput").value;
+      syncBackend();
+    }
+
+    function toggleSystem() {
+      state.enabled = !state.enabled;
+      if (state.soundEnabled) playBeep(state.enabled ? 880 : 440);
+      renderUI();
+    }
+
+    function toggleAdsMode() {
+      state.requireAds = !state.requireAds;
+      document.getElementById("adsSwitch").className = state.requireAds ? "switch on" : "switch off";
+      const adsBtn = document.getElementById("adsQuickBtn");
+      if (adsBtn) {
+        adsBtn.textContent = state.requireAds ? "โหมด: คลิกขวา+คลิกซ้าย" : "โหมด: คลิกซ้ายดึงทันที";
+      }
+      syncBackend();
+    }
+
+    function toggleSoundMode() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("soundSwitch").className = state.soundEnabled ? "switch on" : "switch off";
+    }
+
+    function startListeningHotkey() {
+      listeningHotkey = true;
+      renderUI();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (listeningHotkey) {
+        e.preventDefault();
+        state.hotkey = e.key === " " ? "Space" : e.key;
+        listeningHotkey = false;
+        renderUI();
+        showToast(`ตั้งค่าคีย์ลัดเป็นปุ่ม ${state.hotkey}`);
+        return;
+      }
+      if (e.key.toLowerCase() === state.hotkey.toLowerCase() && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        toggleSystem();
+      }
+    });
+
+    // Interactive Radar Dragging
+    const radarCircle = document.getElementById("radarCircle");
+    let draggingRadar = false;
+
+    function updateRadarFromPointer(e) {
+      const rect = radarCircle.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;   // 0..1
+      const relY = (e.clientY - rect.top) / rect.height;   // 0..1
+
+      // Map X from 0.12..0.88 -> -50..50
+      const rawX = Math.round(((relX - 0.5) / 0.38) * 50);
+      // Map Y from 0.50..0.88 -> 0..150
+      const rawY = Math.round(((relY - 0.5) / 0.38) * 150);
+
+      const slot = state.slots[state.activeSlot];
+      slot.x = Math.max(-50, Math.min(50, rawX));
+      slot.y = Math.max(0, Math.min(150, rawY));
+      renderUI();
+    }
+
+    radarCircle.addEventListener("pointerdown", (e) => {
+      draggingRadar = true;
+      radarCircle.setPointerCapture(e.pointerId);
+      updateRadarFromPointer(e);
+    });
+
+    radarCircle.addEventListener("pointermove", (e) => {
+      if (draggingRadar) updateRadarFromPointer(e);
+    });
+
+    radarCircle.addEventListener("pointerup", () => {
+      draggingRadar = false;
+    });
+
+    function resetCurrentSlot() {
+      state.slots[state.activeSlot] = {
+        ...defaultSlots[state.activeSlot],
+        name: state.slots[state.activeSlot].name
+      };
+      renderUI();
+      showToast(state.lang === "th" ? "รีเซ็ตค่าสล็อตปัจจุบันแล้ว" : "Current slot reset");
+    }
+
+    function saveConfig() {
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
+      syncBackend(true);
+      showToast(state.lang === "th" ? "บันทึกการตั้งค่าเรียบร้อยแล้ว" : "Configuration saved!");
+    }
+
+    function exportConfig() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.slots, null, 2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "maddox_presets.json");
+      dlAnchor.click();
+      showToast("Exported maddox_presets.json");
+    }
+
+    function importConfig() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length === 8) {
+            state.slots = parsed;
+            saveConfig();
+            renderUI();
+            showToast("นำเข้าไฟล์ตั้งค่าสำเร็จ!");
+          }
+        } catch (err) {
+          showToast("ไฟล์ JSON ไม่ถูกต้อง");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.getElementById("btnLangTha").classList.toggle("active", lang === "th");
+      document.getElementById("btnLangEng").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function playBeep(freq) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 90);
+      } catch (_) {}
+    }
+
+    function syncBackend(persist = false) {
+      const slot = state.slots[state.activeSlot];
+      fetch("/api/state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enabled: state.enabled,
+          hotkey: state.hotkey,
+          activeSlot: state.activeSlot,
+          requireAds: state.requireAds,
+          soundEnabled: state.soundEnabled,
+          x: slot.x,
+          y: slot.y,
+          tick: slot.tick,
+          slots: persist ? state.slots : undefined
+        })
+      }).catch(() => {});
+    }
+
+    // Poll backend state so global hardware hotkeys (Home, F1-F8) update UI immediately
+    setInterval(() => {
+      if (draggingRadar) return;
+      fetch("/api/state")
+        .then(r => r.json())
+        .then(data => {
+          let changed = false;
+          if (typeof data.enabled === "boolean" && data.enabled !== state.enabled) {
+            state.enabled = data.enabled;
+            changed = true;
+          }
+          if (typeof data.activeSlot === "number" && data.activeSlot !== state.activeSlot) {
+            state.activeSlot = data.activeSlot;
+            changed = true;
+          }
+          if (changed) renderUI();
+        })
+        .catch(() => {});
+    }, 300);
+
+    function closeApp() {
+      fetch("/api/shutdown", { method: "POST" }).catch(() => {});
+      window.close();
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>

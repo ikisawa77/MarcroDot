@@ -1,0 +1,60 @@
+{
+  "enabled": false,
+  "hotkey": "Home",
+  "activeSlot": 0,
+  "requireAds": false,
+  "soundEnabled": true,
+  "x": 0,
+  "y": 60,
+  "tick": 50,
+  "slots": [
+    {
+      "name": "M416 RedDot",
+      "x": 0,
+      "y": 60,
+      "tick": 50
+    },
+    {
+      "name": "AKM RedDot",
+      "x": 0,
+      "y": 45,
+      "tick": 50
+    },
+    {
+      "name": "Beryl M762",
+      "x": 0,
+      "y": 45,
+      "tick": 50
+    },
+    {
+      "name": "AUG A3",
+      "x": 0,
+      "y": 70,
+      "tick": 50
+    },
+    {
+      "name": "SCAR-L",
+      "x": 0,
+      "y": 62,
+      "tick": 50
+    },
+    {
+      "name": "M416 Scope X3",
+      "x": 0,
+      "y": 61,
+      "tick": 50
+    },
+    {
+      "name": "M416 Scope X4",
+      "x": 0,
+      "y": 130,
+      "tick": 8
+    },
+    {
+      "name": "Custom Slot 8",
+      "x": 0,
+      "y": 50,
+      "tick": 10
+    }
+  ]
+}
