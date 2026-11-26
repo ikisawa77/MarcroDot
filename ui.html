@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta http-equiv="Content-Language" content="en" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SoftTrick • v1.1.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,13 +16,12 @@
       --bg-card: #151a24;
       --bg-input: #0d1118;
       --border-color: #212836;
-      --border-highlight: #323c52;
       --text-primary: #f0f4f8;
       --text-secondary: #8a94a6;
       --text-muted: #566074;
-      --accent-white: #ffffff;
       --accent-green: #22c55e;
-      --accent-glow: rgba(255, 255, 255, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-amber: #f59e0b;
     }
 
     * {
@@ -39,39 +40,36 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 16px 20px;
+      padding: 9px 12px;
     }
 
-    /* Top Header */
+    /* Compact Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 52px;
-      margin-bottom: 14px;
+      height: 34px;
+      margin-bottom: 7px;
       flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 9px;
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: radial-gradient(circle at 30% 30%, #262c3a, #12161f);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 18px;
-      color: #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-      position: relative;
+      font-size: 13.5px;
     }
 
     .brand-logo::after {
@@ -79,110 +77,108 @@
       background: linear-gradient(135deg, #fff 0%, #38bdf8 60%, #0284c7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
     }
 
     .brand-text h1 {
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.5px;
       color: #ffffff;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .brand-text p {
-      font-size: 12px;
+      font-size: 9.5px;
       color: var(--text-secondary);
-      font-weight: 400;
     }
 
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 7px;
+    }
+
+    .live-monitor {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #131822;
+      border: 1px solid #263044;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      transition: all 0.12s ease;
+    }
+
+    .live-monitor.pulling-both {
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.22), rgba(245, 158, 11, 0.22));
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .live-monitor.pulling-down {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+
+    .live-monitor.pulling-up {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      color: #fbbf24;
     }
 
     .status-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
+      gap: 6px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #131822;
       border: 1px solid var(--border-color);
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       color: #d1d9e6;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
-      transition: all 0.25s ease;
     }
 
     .status-pill.active .status-dot {
       background: var(--accent-green);
-      box-shadow: 0 0 12px 3px rgba(34, 197, 94, 0.85);
-    }
-
-    .lang-switch {
-      display: flex;
-      align-items: center;
-      background: #131822;
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background: #ffffff;
-      color: #0b0e14;
-      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.85);
     }
 
     .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       background: #131822;
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      font-size: 15px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
     }
 
     .close-btn:hover {
       background: #ef4444;
       color: #fff;
-      border-color: #ef4444;
     }
 
-    /* Main Grid Layout */
+    /* Main Grid */
     .main-grid {
       display: grid;
-      grid-template-columns: 205px 1fr 295px;
-      gap: 16px;
+      grid-template-columns: 145px 1fr 215px;
+      gap: 9px;
       flex: 1;
       min-height: 0;
     }
@@ -190,166 +186,140 @@
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
     }
 
-    /* Left Sidebar */
     .sidebar {
       justify-content: space-between;
     }
 
     .nav-label {
-      font-size: 11px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.8px;
-      margin: 4px 0 12px 8px;
+      letter-spacing: 0.7px;
+      margin: 2px 0 6px 6px;
       text-transform: uppercase;
     }
 
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 8px;
       border: 1px dashed transparent;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
       text-align: left;
-    }
-
-    .nav-item:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.03);
     }
 
     .nav-item.active {
       background: #171d29;
       color: #ffffff;
       border: 1px dashed #333e54;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-icon {
-      width: 18px;
-      height: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.85;
     }
 
     .profile-card {
       background: linear-gradient(180deg, #1a202c 0%, #121620 100%);
       border: 1px solid #262f42;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      gap: 6px;
     }
 
     .profile-top {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .avatar-circle {
-      width: 44px;
-      height: 44px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #ffffff;
       color: #0b0e14;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
     }
 
     .avatar-status {
       position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 11px;
-      height: 11px;
+      bottom: -1px;
+      right: -1px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent-green);
       border: 2px solid #151a24;
     }
 
     .profile-info h4 {
-      font-size: 15px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 3px;
     }
 
     .badge-default {
       display: inline-block;
-      font-size: 9.5px;
+      font-size: 8px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
       background: #141923;
       border: 1px solid #384359;
       color: #e2e8f0;
-      letter-spacing: 0.4px;
     }
 
     .expiry-box {
       background: #10141d;
       border: 1px solid #1e2534;
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 7px;
+      padding: 6px 8px;
     }
 
     .expiry-header {
       display: flex;
       justify-content: space-between;
-      font-size: 10px;
+      font-size: 8.5px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 2px;
     }
 
-    .expiry-header .label {
-      color: var(--text-muted);
-    }
-
-    .expiry-header .status {
-      color: var(--accent-green);
-    }
+    .expiry-header .label { color: var(--text-muted); }
+    .expiry-header .status { color: var(--accent-blue); }
 
     .expiry-date {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 9px;
       font-weight: 700;
       color: #e2e8f0;
-      margin-bottom: 7px;
+      margin-bottom: 4px;
     }
 
     .expiry-bar {
       width: 100%;
-      height: 3px;
+      height: 2px;
       background: #232a3b;
       border-radius: 99px;
       overflow: hidden;
@@ -358,158 +328,180 @@
     .expiry-fill {
       width: 100%;
       height: 100%;
-      background: #ffffff;
+      background: linear-gradient(90deg, #22c55e, #f59e0b);
     }
 
     /* Center Column */
-    .center-col {
-      display: flex;
+    .tab-view {
+      display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 7px;
+      flex: 1;
       min-height: 0;
     }
 
-    /* Top Toggle Bar */
+    .tab-view.active {
+      display: flex;
+    }
+
     .toggle-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 14px 20px;
+      border-radius: 11px;
+      padding: 7px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .toggle-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
     }
 
     .btn-outline-toggle {
-      padding: 10px 22px;
-      border-radius: 11px;
+      padding: 5px 11px;
+      border-radius: 7px;
       background: #161b26;
       border: 1.5px solid #cbd5e1;
       color: #ffffff;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .btn-outline-toggle.active {
       background: #ffffff;
       color: #0b0e14;
       border-color: #ffffff;
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
     }
 
     .toggle-title h3 {
-      font-size: 14.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #ffffff;
     }
 
     .toggle-title p {
-      font-size: 11.5px;
+      font-size: 9.5px;
       color: var(--text-secondary);
     }
 
     .toggle-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
     }
 
-    /* Pill Switch */
     .switch {
-      width: 56px;
-      height: 30px;
-      background: #ffffff;
+      width: 40px;
+      height: 21px;
+      background: #e2e8f0;
       border-radius: 999px;
-      padding: 3px;
+      padding: 2px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      transition: all 0.25s ease;
-      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
 
     .switch-knob {
-      width: 22px;
-      height: 22px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: #11151e;
-      transform: translateX(26px);
-      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s;
+      background: #141923;
+      transform: translateX(0px);
+      transition: transform 0.2s ease;
     }
 
     .switch.on {
       background: var(--accent-green);
-      border-color: var(--accent-green);
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
     }
 
     .switch.on .switch-knob {
       background: #ffffff;
-      transform: translateX(26px);
-    }
-
-    .switch.off {
-      background: #e2e8f0;
-    }
-
-    .switch.off .switch-knob {
-      background: #141923;
-      transform: translateX(0px);
+      transform: translateX(19px);
     }
 
     .hotkey-btn {
-      padding: 9px 20px;
-      border-radius: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
       background: #151a24;
       border: 1px solid #283042;
       color: #ffffff;
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
-      min-width: 82px;
+      min-width: 50px;
       text-align: center;
-      transition: all 0.2s;
     }
 
-    .hotkey-btn:hover, .hotkey-btn.listening {
-      border-color: #ffffff;
-      background: #1e2534;
+    /* Dual Mode Action Bar */
+    .dual-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      background: #0d1118;
+      border: 1px solid #232c3d;
+      border-radius: 8px;
+      padding: 4px 7px;
     }
 
-    /* Sliders Card */
+    .dual-mode-btn {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .test-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .test-btn {
+      padding: 4px 7px;
+      border-radius: 5px;
+      border: 1px solid #2e384d;
+      background: #161c28;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .test-btn.down { border-color: #22c55e; color: #4ade80; }
+    .test-btn.up { border-color: #f59e0b; color: #fbbf24; }
+    .test-btn.both { border-color: #38bdf8; color: #38bdf8; }
+
+    /* Sliders Card (4 Sliders: X, Pull Down, Pull Up, Tick Rate) */
     .sliders-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 20px 24px;
+      border-radius: 11px;
+      padding: 9px 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .section-subtitle {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
     .slider-group {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 8px 0;
+      gap: 2px;
     }
 
     .slider-header {
@@ -521,58 +513,66 @@
     .slider-label {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 600;
       color: #e2e8f0;
+    }
+
+    .dir-tag {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .dir-tag.down {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .dir-tag.up {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
     }
 
     .slider-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
     }
 
     .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
       background: #181e2a;
       border: 1px solid #262f40;
       color: #cbd5e1;
-      font-size: 15px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
-    }
-
-    .step-btn:hover {
-      background: #252e40;
-      color: #ffffff;
-      border-color: #3b4861;
     }
 
     .val-box {
       background: #0c0f16;
       border: 1px solid #1b2230;
-      border-radius: 7px;
-      padding: 5px 12px;
-      min-width: 68px;
+      border-radius: 5px;
+      padding: 2px 6px;
+      min-width: 54px;
       text-align: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 10px;
       font-weight: 700;
       color: #ffffff;
     }
 
-    /* Custom Range Input */
     .range-wrap {
-      position: relative;
       width: 100%;
-      height: 22px;
+      height: 13px;
       display: flex;
       align-items: center;
     }
@@ -581,7 +581,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 4.5px;
       border-radius: 999px;
       background: #232a38;
       outline: none;
@@ -591,125 +591,105 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #ffffff;
-      border: 3px solid #dfe7f2;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+      border: 2px solid #dfe7f2;
+      box-shadow: 0 0 7px rgba(255, 255, 255, 0.85);
       cursor: grab;
-      transition: transform 0.12s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      transform: scale(1.12);
     }
 
     /* Bottom Slots Card */
     .slots-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 16px 20px;
+      border-radius: 11px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 6px;
     }
 
     .slots-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 6px;
     }
 
     .slot-title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
       flex: 1;
     }
 
     .slot-label {
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 0.4px;
-      min-width: 62px;
+      min-width: 48px;
     }
 
     .slot-name-input {
       background: #0d1118;
       border: 1px solid #222938;
-      border-radius: 8px;
-      padding: 8px 14px;
+      border-radius: 6px;
+      padding: 3px 8px;
       color: #ffffff;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 600;
-      width: 210px;
+      width: 100%;
+      max-width: 145px;
       outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .slot-name-input:focus {
-      border-color: #4b5a78;
     }
 
     .slot-io-btns {
       display: flex;
-      gap: 8px;
+      gap: 4px;
     }
 
     .btn-io {
-      padding: 7px 15px;
-      border-radius: 8px;
+      padding: 3px 8px;
+      border-radius: 5px;
       background: #171c28;
       border: 1px solid #283044;
       color: #cbd5e1;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .btn-io:hover {
-      background: #22293a;
-      color: #ffffff;
-      border-color: #3d4966;
+    .btn-io.active-mode {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #4ade80;
     }
 
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      gap: 8px;
+      gap: 4px;
     }
 
     .slot-btn {
-      padding: 10px 0;
-      border-radius: 9px;
+      padding: 4px 0;
+      border-radius: 5px;
       background: #151a24;
       border: 1px solid #232a3a;
       color: var(--text-secondary);
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .slot-btn:hover {
-      border-color: #3b465e;
-      color: #ffffff;
     }
 
     .slot-btn.active {
       background: #ffffff;
       color: #0b0e14;
       border-color: #ffffff;
-      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.25);
     }
 
     /* Right Radar Panel */
@@ -718,16 +698,15 @@
     }
 
     .radar-header .tag {
-      font-size: 11px;
+      font-size: 8.5px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 4px;
     }
 
     .radar-header h3 {
-      font-size: 15px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #ffffff;
     }
@@ -737,16 +716,15 @@
       align-items: center;
       justify-content: center;
       flex: 1;
-      position: relative;
     }
 
     .radar-circle {
-      width: 220px;
-      height: 220px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       background: radial-gradient(circle, #141923 0%, #0d1118 75%);
       border: 1.5px solid #2e374a;
-      box-shadow: 0 0 35px rgba(255, 255, 255, 0.07), inset 0 0 25px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.06), inset 0 0 18px rgba(0, 0, 0, 0.7);
       position: relative;
       cursor: crosshair;
       touch-action: none;
@@ -761,29 +739,15 @@
       pointer-events: none;
     }
 
-    .radar-ring.r1 {
-      width: 55px;
-      height: 55px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .radar-ring.r2 {
-      width: 110px;
-      height: 110px;
-      border: 1px dashed rgba(255, 255, 255, 0.11);
-    }
-
-    .radar-ring.r3 {
-      width: 165px;
-      height: 165px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
+    .radar-ring.r1 { width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .radar-ring.r2 { width: 72px; height: 72px; border: 1px dashed rgba(255, 255, 255, 0.11); }
+    .radar-ring.r3 { width: 108px; height: 108px; border: 1px solid rgba(255, 255, 255, 0.07); }
 
     .radar-axis-x {
       position: absolute;
       top: 50%;
-      left: 10px;
-      right: 10px;
+      left: 8px;
+      right: 8px;
       height: 1px;
       background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
@@ -792,8 +756,8 @@
     .radar-axis-y {
       position: absolute;
       left: 50%;
-      top: 10px;
-      bottom: 10px;
+      top: 8px;
+      bottom: 8px;
       width: 1px;
       background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
@@ -805,171 +769,145 @@
       left: 50%;
       transform: translate(-50%, -50%);
       color: rgba(255, 255, 255, 0.65);
-      font-size: 14px;
-      font-weight: 400;
+      font-size: 12px;
       pointer-events: none;
-      line-height: 1;
     }
 
-    .radar-dot {
+    /* Two dots on Radar: Green (Pull Down) & Orange (Pull Up) */
+    .radar-dot-down {
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid rgba(15, 20, 30, 0.9);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 16px 4px rgba(255, 255, 255, 0.75);
+      background: #22c55e;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.85);
       transform: translate(-50%, -50%);
       left: 50%;
       top: 68%;
-      cursor: grab;
+      pointer-events: none;
+    }
+
+    .radar-dot-up {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.85);
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 42%;
       pointer-events: none;
     }
 
     .radar-footer {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
     }
 
     .axis-readout {
       background: #141923;
       border: 1px solid #202736;
-      border-radius: 12px;
-      padding: 12px 16px;
+      border-radius: 8px;
+      padding: 5px 6px;
       display: grid;
-      grid-template-columns: 1fr 1px 1fr;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
       align-items: center;
       text-align: center;
     }
 
     .axis-divider {
       width: 1px;
-      height: 28px;
+      height: 18px;
       background: #232b3c;
     }
 
     .axis-col span {
       display: block;
-      font-size: 10.5px;
+      font-size: 8px;
       font-weight: 700;
       color: var(--text-secondary);
-      margin-bottom: 4px;
     }
 
     .axis-col strong {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
     }
 
     .radar-actions {
       display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 10px;
+      grid-template-columns: 60px 1fr;
+      gap: 6px;
     }
 
     .btn-reset {
-      padding: 13px 0;
-      border-radius: 11px;
+      padding: 7px 0;
+      border-radius: 7px;
       background: #181e2a;
       border: 1px solid #273042;
       color: #e2e8f0;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-reset:hover {
-      background: #222a3a;
-      color: #ffffff;
     }
 
     .btn-save {
-      padding: 13px 0;
-      border-radius: 11px;
+      padding: 7px 0;
+      border-radius: 7px;
       background: #ffffff;
       border: 1px solid #ffffff;
       color: #0b0e14;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-save:hover {
-      background: #f1f5f9;
-      transform: translateY(-1px);
-    }
-
-    .btn-save:active {
-      transform: translateY(0);
-    }
-
-    /* Tab Views for Settings & Guide */
-    .tab-view {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .tab-view.active {
-      display: flex;
     }
 
     .settings-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
+      border-radius: 11px;
+      padding: 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 9px;
     }
 
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 9px 11px;
       background: #151a24;
       border: 1px solid #222938;
-      border-radius: 12px;
+      border-radius: 8px;
     }
 
-    .setting-row h4 {
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
+    .setting-row h4 { font-size: 12px; margin-bottom: 2px; }
+    .setting-row p { font-size: 10px; color: var(--text-secondary); }
 
-    .setting-row p {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* Toast notification */
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #ffffff;
+      bottom: 12px;
+      right: 12px;
+      background: #22c55e;
       color: #0b0e14;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: 700;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
       z-index: 1000;
     }
 
@@ -979,7 +917,7 @@
     }
   </style>
 </head>
-<body>
+<body translate="no">
 
   <!-- Header -->
   <header class="header">
@@ -987,19 +925,18 @@
       <div class="brand-logo"></div>
       <div class="brand-text">
         <h1>SoftTrick</h1>
-        <p>SoftTrick Studio • v1.1.0</p>
+        <p>Dual Up/Down Stabilizer • v1.1.0</p>
       </div>
     </div>
 
     <div class="header-controls">
-      <div class="status-pill" id="statusPill">
-        <span class="status-dot"></span>
-        <span id="statusText">SYSTEM READY</span>
+      <div class="live-monitor" id="liveMonitor">
+        <span id="liveMonitorText">● พร้อมทำงาน (คลิกซ้ายค้าง)</span>
       </div>
 
-      <div class="lang-switch">
-        <button class="lang-btn active" id="btnLangTha" onclick="setLang('th')">THA</button>
-        <button class="lang-btn" id="btnLangEng" onclick="setLang('en')">ENG</button>
+      <div class="status-pill active" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">SYSTEM ACTIVE</span>
       </div>
 
       <button class="close-btn" title="Close" onclick="closeApp()">✕</button>
@@ -1008,22 +945,22 @@
 
   <!-- Main Content -->
   <div class="main-grid">
-    <!-- Left Navigation Sidebar -->
+    <!-- Left Sidebar -->
     <aside class="panel sidebar">
       <div>
-        <div class="nav-label" data-i18n="nav_title">NAVIGATION</div>
+        <div class="nav-label">NAVIGATION</div>
         <div class="nav-list">
           <button class="nav-item active" onclick="switchTab('recoil', this)">
-            <span class="nav-icon">⊕</span>
-            <span data-i18n="nav_recoil">ควบคุมรีคอยส์</span>
+            <span>⊕</span>
+            <span>ดึงลง + ดึงขึ้น</span>
           </button>
           <button class="nav-item" onclick="switchTab('settings', this)">
-            <span class="nav-icon">⚙</span>
-            <span data-i18n="nav_settings">ตั้งค่าระบบ</span>
+            <span>⚙</span>
+            <span>ตั้งค่าระบบ</span>
           </button>
           <button class="nav-item" onclick="switchTab('guide', this)">
-            <span class="nav-icon">?</span>
-            <span data-i18n="nav_guide">คู่มือการใช้งาน</span>
+            <span>?</span>
+            <span>คู่มือการใช้งาน</span>
           </button>
         </div>
       </div>
@@ -1035,16 +972,16 @@
             <span class="avatar-status"></span>
           </div>
           <div class="profile-info">
-            <h4>12</h4>
-            <span class="badge-default">★ DEFAULT</span>
+            <h4>SoftTrick</h4>
+            <span class="badge-default" id="hookBadge">★ HOOK READY</span>
           </div>
         </div>
         <div class="expiry-box">
           <div class="expiry-header">
-            <span class="label">EXPIRES</span>
-            <span class="status">ACTIVE</span>
+            <span class="label">DUAL ACTION</span>
+            <span class="status" id="sidebarDirStatus">⬇ลง + ⬆ขึ้น</span>
           </div>
-          <div class="expiry-date">LIFETIME • NO LOGIN</div>
+          <div class="expiry-date" id="sidebarSpeedStatus">⬇60 / ⬆15 • 10ms</div>
           <div class="expiry-bar">
             <div class="expiry-fill"></div>
           </div>
@@ -1052,36 +989,43 @@
       </div>
     </aside>
 
-    <!-- Center Column: Tab 1 (Recoil Control) -->
+    <!-- Center Column: Tab 1 -->
     <main class="tab-view active" id="tab-recoil">
-      <!-- Toggle Header Card -->
       <div class="toggle-card">
         <div class="toggle-left">
-          <button class="btn-outline-toggle" id="btnQuickToggle" onclick="toggleSystem()" data-i18n="btn_toggle">ปิด / เปิด</button>
+          <button class="btn-outline-toggle active" id="btnQuickToggle" onclick="toggleSystem()">ปิด / เปิด</button>
           <div class="toggle-title">
-            <h3 data-i18n="sys_title">ระบบลดแรงดีด</h3>
-            <p data-i18n="sys_desc">กดปุ่มหรือใช้คีย์ลัดเพื่อสลับ</p>
+            <h3>ระบบดึงลง + ดึงขึ้นคู่ขนาน</h3>
+            <p>ทำงานพร้อมกันทั้งดึงลงและดึงขึ้นเวลาคลิก</p>
           </div>
         </div>
         <div class="toggle-right">
-          <button class="btn-io" id="adsQuickBtn" onclick="toggleAdsMode()" title="สลับโหมดคลิกซ้ายเดี่ยว / คลิกขวา+คลิกซ้าย">โหมด: คลิกซ้ายดึงทันที</button>
-          <div class="switch off" id="mainSwitch" onclick="toggleSystem()">
+          <button class="btn-io active-mode" id="adsQuickBtn" onclick="toggleAdsMode()">โหมด: คลิกซ้ายดึงทันที</button>
+          <div class="switch on" id="mainSwitch" onclick="toggleSystem()">
             <div class="switch-knob"></div>
           </div>
           <button class="hotkey-btn" id="hotkeyBtn" onclick="startListeningHotkey()">Home</button>
         </div>
       </div>
 
-      <!-- Sliders Card -->
+      <!-- Sliders Card with BOTH Pull Down & Pull Up Sliders -->
       <div class="sliders-card">
-        <div class="section-subtitle" data-i18n="tune_subtitle">ปรับจูนแรงดึงและจังหวะ</div>
+        <div class="dual-bar">
+          <button class="dual-mode-btn" id="dualModeBtn" onclick="toggleDualMode()">
+            ⚡ โหมดคู่: สลับดึงลง+ดึงขึ้น (ล็อกเป้านิ่ง)
+          </button>
+          <div class="test-group">
+            <button class="test-btn down" onclick="triggerTestPull('down')">ทดสอบ ⬇ลง</button>
+            <button class="test-btn up" onclick="triggerTestPull('up')">ทดสอบ ⬆ขึ้น</button>
+            <button class="test-btn both" onclick="triggerTestPull('both')">🎯 ทดสอบคู่</button>
+          </div>
+        </div>
 
-        <!-- Horizontal X -->
+        <!-- 1. Horizontal X -->
         <div class="slider-group">
           <div class="slider-header">
             <div class="slider-label">
-              <span>↔</span>
-              <span data-i18n="lbl_x">แรงดึงแนวนอน (Horizontal X)</span>
+              <span>↔ แรงดึงซ้าย/ขวา (Horizontal X)</span>
             </div>
             <div class="slider-controls">
               <button class="step-btn" onclick="stepValue('x', -1)">-</button>
@@ -1094,30 +1038,47 @@
           </div>
         </div>
 
-        <!-- Vertical Y -->
+        <!-- 2. Pull Down (Vertical Y Down) -->
         <div class="slider-group">
           <div class="slider-header">
             <div class="slider-label">
-              <span>↕</span>
-              <span data-i18n="lbl_y">แรงดึงแนวตั้ง (Vertical Y)</span>
+              <span>⬇ แรงดึงลง (Pull Down • กดเป้าลง)</span>
+              <span class="dir-tag down">⬇ ดึงลง</span>
             </div>
             <div class="slider-controls">
-              <button class="step-btn" onclick="stepValue('y', -1)">-</button>
-              <div class="val-box" id="valBoxY">70 px</div>
-              <button class="step-btn" onclick="stepValue('y', 1)">+</button>
+              <button class="step-btn" onclick="stepValue('y', -2)">-</button>
+              <div class="val-box" id="valBoxY" style="color:#4ade80;">⬇ 60 px</div>
+              <button class="step-btn" onclick="stepValue('y', 2)">+</button>
             </div>
           </div>
           <div class="range-wrap">
-            <input type="range" id="sliderY" min="0" max="150" value="70" oninput="onSliderChange()" />
+            <input type="range" id="sliderY" min="0" max="150" value="60" oninput="onSliderChange()" />
           </div>
         </div>
 
-        <!-- Tick Rate -->
+        <!-- 3. Pull Up (Vertical Y Up) -->
         <div class="slider-group">
           <div class="slider-header">
             <div class="slider-label">
-              <span>⏱</span>
-              <span data-i18n="lbl_tick">ความถี่รอบส่งข้อมูล (Tick Rate)</span>
+              <span>⬆ แรงดึงขึ้น (Pull Up • ดึงสวนขึ้นล็อกเป้า)</span>
+              <span class="dir-tag up">⬆ ดึงขึ้น</span>
+            </div>
+            <div class="slider-controls">
+              <button class="step-btn" onclick="stepValue('yUp', -2)">-</button>
+              <div class="val-box" id="valBoxYUp" style="color:#fbbf24;">⬆ 15 px</div>
+              <button class="step-btn" onclick="stepValue('yUp', 2)">+</button>
+            </div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sliderYUp" min="0" max="150" value="15" oninput="onSliderChange()" />
+          </div>
+        </div>
+
+        <!-- 4. Tick Rate -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <div class="slider-label">
+              <span>⏱ ความเร็วรอบส่งข้อมูล (Speed / Tick Rate)</span>
             </div>
             <div class="slider-controls">
               <button class="step-btn" onclick="stepValue('tick', -1)">-</button>
@@ -1161,54 +1122,45 @@
     <!-- Center Column: Tab 2 (Settings) -->
     <main class="tab-view" id="tab-settings">
       <div class="settings-box">
-        <h3 style="font-size:16px;" data-i18n="nav_settings">ตั้งค่าระบบ</h3>
+        <h3 style="font-size:13.5px;">ตั้งค่าระบบ</h3>
 
         <div class="setting-row">
           <div>
-            <h4 data-i18n="set_ads_title">ทำงานเฉพาะตอนคลิกขวาเล็ง (ADS Mode)</h4>
-            <p data-i18n="set_ads_desc">ดึงเมาส์ลงเฉพาะเมื่อกดคลิกขวาค้างพร้อมคลิกซ้ายยิง</p>
+            <h4>โหมดคลิกขวาเล็ง + คลิกซ้าย (ADS Mode)</h4>
+            <p>หากปิดไว้ แค่กดคลิกซ้ายค้างอย่างเดียวระบบจะดึงลง+ดึงขึ้นทันที</p>
           </div>
-          <div class="switch on" id="adsSwitch" onclick="toggleAdsMode()">
+          <div class="switch off" id="adsSwitch" onclick="toggleAdsMode()">
             <div class="switch-knob"></div>
           </div>
         </div>
 
         <div class="setting-row">
           <div>
-            <h4 data-i18n="set_sound_title">เสียงแจ้งเตือนเมื่อเปิด/ปิด</h4>
-            <p data-i18n="set_sound_desc">ส่งเสียงสัญญาณสั้นๆ เมื่อกดคีย์ลัดสลับสถานะ</p>
+            <h4>เสียงแจ้งเตือนเมื่อเปิด/ปิด</h4>
+            <p>ส่งเสียงสัญญาณสั้นๆ เมื่อกดคีย์ลัด Home หรือ F1-F8</p>
           </div>
           <div class="switch on" id="soundSwitch" onclick="toggleSoundMode()">
             <div class="switch-knob"></div>
           </div>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <h4>สถานะการเชื่อมต่อ Backend (Win32 SendInput)</h4>
-            <p id="backendStatusDesc">พร้อมทำงานแบบไม่ต้อง Login (Standalone Mode)</p>
-          </div>
-          <span class="badge-default" style="padding:6px 10px;font-size:11px;color:#22c55e;border-color:#22c55e;">CONNECTED</span>
         </div>
       </div>
     </main>
 
     <!-- Center Column: Tab 3 (Guide) -->
     <main class="tab-view" id="tab-guide">
-      <div class="settings-box" style="line-height:1.7;font-size:13.5px;color:#cbd5e1;">
-        <h3 style="font-size:16px;color:#fff;" data-i18n="nav_guide">คู่มือการใช้งาน</h3>
-        <p>1. <strong>สลับเปิด/ปิดระบบ:</strong> กดปุ่ม <code>ปิด / เปิด</code> บนหน้าจอ หรือกดปุ่มคีย์ลัด <code>Home</code> (สามารถคลิกที่ปุ่ม Home เพื่อเปลี่ยนเป็นปุ่มอื่นได้)</p>
-        <p>2. <strong>ปรับแรงดึงแนวนอน (X) และแนวตั้ง (Y):</strong> เลื่อนแถบสไลเดอร์ หรือคลิกลากจุดสีขาวในวงกลม <strong>INTERACTIVE RADAR</strong> ด้านขวามือ</p>
-        <p>3. <strong>ความถี่รอบส่งข้อมูล (Tick Rate):</strong> ค่ายิ่งน้อย เมาส์ยิ่งดึงเนียนและถี่ขึ้น (ค่าแนะนำ 8 - 12 ms)</p>
-        <p>4. <strong>สล็อตบันทึกค่า (X1 - X8):</strong> เลือกสล็อตสำหรับปืนแต่ละกระบอก ตั้งชื่อ แล้วกดปุ่ม <strong>บันทึกค่า</strong></p>
+      <div class="settings-box" style="line-height:1.55;font-size:11.5px;color:#cbd5e1;">
+        <h3 style="font-size:13.5px;color:#fff;">คู่มือระบบดึงลง + ดึงขึ้นคู่ขนาน</h3>
+        <p>1. <strong>หลอดสีเขียว (⬇ แรงดึงลง):</strong> กำหนดแรงกดเมาส์ลงด้านล่างเพื่อต้านแรงดีดปืน</p>
+        <p>2. <strong>หลอดสีส้ม (⬆ แรงดึงขึ้น):</strong> กำหนดแรงดึงสวนขึ้นด้านบนเพื่อเลี้ยงเป้าไม่ให้ไหลลงต่ำเกินไป</p>
+        <p>3. <strong>ทำงานพร้อมกันทั้งขึ้นและลง:</strong> เมื่อตั้งค่าทั้ง 2 หลอดมากกว่า 0 ระบบจะสลับส่งแรงดึงลงและดึงขึ้นด้วยความถี่สูง (500Hz) เพื่อล็อกเป้าให้อยู่กับที่ หรือกดปุ่ม <code>ทดสอบ ⬇ลง</code> / <code>ทดสอบ ⬆ขึ้น</code> / <code>🎯 ทดสอบคู่</code> เพื่อดูการทำงานได้ทันที</p>
       </div>
     </main>
 
-    <!-- Right Panel: Interactive Radar -->
+    <!-- Right Panel: Interactive Radar (Shows BOTH Green Down Dot & Orange Up Dot) -->
     <aside class="panel radar-panel">
       <div class="radar-header">
-        <div class="tag">INTERACTIVE RADAR</div>
-        <h3 data-i18n="radar_title">คลิกลากจุดเพื่อตั้งค่า X/Y</h3>
+        <div class="tag">DUAL RADAR (UP & DOWN)</div>
+        <h3>ลากจุดลง=⬇ดึงลง / ลากขึ้น=⬆ดึงขึ้น</h3>
       </div>
 
       <div class="radar-container">
@@ -1219,7 +1171,8 @@
           <div class="radar-axis-x"></div>
           <div class="radar-axis-y"></div>
           <div class="radar-center-cross">+</div>
-          <div class="radar-dot" id="radarDot"></div>
+          <div class="radar-dot-up" id="radarDotUp" title="แรงดึงขึ้น (Pull Up)"></div>
+          <div class="radar-dot-down" id="radarDotDown" title="แรงดึงลง (Pull Down)"></div>
         </div>
       </div>
 
@@ -1227,104 +1180,68 @@
         <div class="axis-readout">
           <div class="axis-col">
             <span>AXIS X</span>
-            <strong id="readoutX">0 px</strong>
+            <strong id="readoutX">0</strong>
           </div>
           <div class="axis-divider"></div>
           <div class="axis-col">
-            <span>AXIS Y</span>
-            <strong id="readoutY">70 px</strong>
+            <span>⬇ DOWN</span>
+            <strong id="readoutY" style="color:#4ade80;">60 px</strong>
+          </div>
+          <div class="axis-divider"></div>
+          <div class="axis-col">
+            <span>⬆ UP</span>
+            <strong id="readoutYUp" style="color:#fbbf24;">15 px</strong>
           </div>
         </div>
 
         <div class="radar-actions">
-          <button class="btn-reset" onclick="resetCurrentSlot()" data-i18n="btn_reset">รีเซ็ต</button>
-          <button class="btn-save" onclick="saveConfig()" data-i18n="btn_save">บันทึกค่า</button>
+          <button class="btn-reset" onclick="resetCurrentSlot()">รีเซ็ต</button>
+          <button class="btn-save" onclick="saveConfig()">บันทึกค่า</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <div class="toast" id="toastMsg">บันทึกการตั้งค่าเรียบร้อยแล้ว</div>
+  <div class="toast" id="toastMsg">บันทึกค่าเรียบร้อยแล้ว</div>
 
   <script>
     const defaultSlots = [
-      { name: "M416 RedDot", x: 0, y: 70, tick: 10 },
-      { name: "AKM RedDot", x: 1, y: 85, tick: 10 },
-      { name: "Beryl M762", x: 0, y: 95, tick: 9 },
-      { name: "AUG A3", x: 0, y: 65, tick: 10 },
-      { name: "SCAR-L", x: 0, y: 62, tick: 11 },
-      { name: "M416 Scope X3", x: 0, y: 115, tick: 8 },
-      { name: "M416 Scope X4", x: 0, y: 130, tick: 8 },
-      { name: "Custom Slot 8", x: 0, y: 50, tick: 10 }
+      { name: "M416 RedDot", x: 0, y: 60, yUp: 15, tick: 10 },
+      { name: "AKM RedDot", x: 0, y: 75, yUp: 18, tick: 10 },
+      { name: "Beryl M762", x: 0, y: 85, yUp: 20, tick: 9 },
+      { name: "AUG A3", x: 0, y: 55, yUp: 12, tick: 10 },
+      { name: "SCAR-L", x: 0, y: 55, yUp: 12, tick: 10 },
+      { name: "Scope X3", x: 0, y: 100, yUp: 22, tick: 8 },
+      { name: "Scope X4", x: 0, y: 120, yUp: 25, tick: 8 },
+      { name: "Custom Slot 8", x: 0, y: 50, yUp: 10, tick: 10 }
     ];
 
     let state = {
-      enabled: false,
+      enabled: true,
       hotkey: "Home",
       activeSlot: 0,
       requireAds: false,
+      dualMode: "alternate",
       soundEnabled: true,
-      lang: "th",
+      isPulling: false,
+      desktopAccess: true,
       slots: JSON.parse(localStorage.getItem("maddox_slots")) || JSON.parse(JSON.stringify(defaultSlots))
     };
 
     let listeningHotkey = false;
 
-    const i18n = {
-      th: {
-        nav_title: "NAVIGATION",
-        nav_recoil: "ควบคุมรีคอยส์",
-        nav_settings: "ตั้งค่าระบบ",
-        nav_guide: "คู่มือการใช้งาน",
-        btn_toggle: "ปิด / เปิด",
-        sys_title: "ระบบลดแรงดีด",
-        sys_desc: "กดปุ่มหรือใช้คีย์ลัดเพื่อสลับ",
-        tune_subtitle: "ปรับจูนแรงดึงและจังหวะ",
-        lbl_x: "แรงดึงแนวนอน (Horizontal X)",
-        lbl_y: "แรงดึงแนวตั้ง (Vertical Y)",
-        lbl_tick: "ความถี่รอบส่งข้อมูล (Tick Rate)",
-        radar_title: "คลิกลากจุดเพื่อตั้งค่า X/Y",
-        btn_reset: "รีเซ็ต",
-        btn_save: "บันทึกค่า",
-        set_ads_title: "ทำงานเฉพาะตอนคลิกขวาเล็ง (ADS Mode)",
-        set_ads_desc: "ดึงเมาส์ลงเฉพาะเมื่อกดคลิกขวาค้างพร้อมคลิกซ้ายยิง",
-        set_sound_title: "เสียงแจ้งเตือนเมื่อเปิด/ปิด",
-        set_sound_desc: "ส่งเสียงสัญญาณสั้นๆ เมื่อกดคีย์ลัดสลับสถานะ"
-      },
-      en: {
-        nav_title: "NAVIGATION",
-        nav_recoil: "Recoil Control",
-        nav_settings: "System Settings",
-        nav_guide: "User Guide",
-        btn_toggle: "ON / OFF",
-        sys_title: "Recoil Control System",
-        sys_desc: "Click button or press hotkey to toggle",
-        tune_subtitle: "Fine-tune Pull & Timing",
-        lbl_x: "Horizontal Pull (Horizontal X)",
-        lbl_y: "Vertical Pull (Vertical Y)",
-        lbl_tick: "Update Frequency (Tick Rate)",
-        radar_title: "Drag point to set X/Y",
-        btn_reset: "Reset",
-        btn_save: "Save Config",
-        set_ads_title: "Require Right-Click ADS",
-        set_ads_desc: "Only pull mouse when holding Right-Click + Left-Click",
-        set_sound_title: "Toggle Sound Beep",
-        set_sound_desc: "Play a short audio cue when toggling via hotkey"
-      }
-    };
-
-    function updateRangeFill(el) {
+    function updateRangeFill(el, color = "#ffffff") {
       const min = parseFloat(el.min);
       const max = parseFloat(el.max);
       const val = parseFloat(el.value);
       const pct = ((val - min) / (max - min)) * 100;
-      el.style.background = `linear-gradient(90deg, #ffffff ${pct}%, #232a38 ${pct}%)`;
+      el.style.background = `linear-gradient(90deg, ${color} ${pct}%, #232a38 ${pct}%)`;
     }
 
-    function renderUI() {
-      const slot = state.slots[state.activeSlot];
+    function renderUI(skipSync = false) {
+      const slot = state.slots[state.activeSlot] || state.slots[0];
+      if (typeof slot.yUp !== "number") slot.yUp = 15;
 
-      // Toggle state
       const mainSwitch = document.getElementById("mainSwitch");
       const btnQuickToggle = document.getElementById("btnQuickToggle");
       const statusPill = document.getElementById("statusPill");
@@ -1339,57 +1256,105 @@
         mainSwitch.className = "switch off";
         btnQuickToggle.classList.remove("active");
         statusPill.classList.remove("active");
-        statusText.textContent = "SYSTEM READY";
+        statusText.textContent = "SYSTEM OFF";
       }
 
-      document.getElementById("hotkeyBtn").textContent = listeningHotkey ? "Press Key..." : state.hotkey;
+      document.getElementById("hotkeyBtn").textContent = listeningHotkey ? "Press..." : state.hotkey;
 
-      // Sliders
+      const dualBtn = document.getElementById("dualModeBtn");
+      if (dualBtn) {
+        dualBtn.textContent = state.dualMode === "alternate"
+          ? "⚡ โหมดคู่: สลับดึงลง+ดึงขึ้น (ล็อกเป้านิ่ง)"
+          : "⚖ โหมดคู่: หักล้างสมดุล (ลง - ขึ้น)";
+      }
+
+      document.getElementById("sidebarSpeedStatus").textContent = `⬇${slot.y} / ⬆${slot.yUp} • ${slot.tick}ms`;
+
+      const adsBtn = document.getElementById("adsQuickBtn");
+      if (adsBtn) {
+        adsBtn.textContent = state.requireAds ? "โหมด: คลิกขวา+ซ้าย" : "โหมด: คลิกซ้ายดึงทันที";
+        adsBtn.classList.toggle("active-mode", !state.requireAds);
+      }
+      document.getElementById("adsSwitch").className = state.requireAds ? "switch on" : "switch off";
+
       const sX = document.getElementById("sliderX");
       const sY = document.getElementById("sliderY");
+      const sYUp = document.getElementById("sliderYUp");
       const sTick = document.getElementById("sliderTick");
 
       sX.value = slot.x;
       sY.value = slot.y;
+      sYUp.value = slot.yUp;
       sTick.value = slot.tick;
 
-      updateRangeFill(sX);
-      updateRangeFill(sY);
-      updateRangeFill(sTick);
+      updateRangeFill(sX, "#ffffff");
+      updateRangeFill(sY, "#22c55e");
+      updateRangeFill(sYUp, "#f59e0b");
+      updateRangeFill(sTick, "#38bdf8");
 
       document.getElementById("valBoxX").textContent = `${slot.x} px`;
-      document.getElementById("valBoxY").textContent = `${slot.y} px`;
+      document.getElementById("valBoxY").textContent = `⬇ ${slot.y} px`;
+      document.getElementById("valBoxYUp").textContent = `⬆ ${slot.yUp} px`;
       document.getElementById("valBoxTick").textContent = `${slot.tick} ms`;
 
-      document.getElementById("readoutX").textContent = `${slot.x} px`;
+      document.getElementById("readoutX").textContent = `${slot.x}`;
       document.getElementById("readoutY").textContent = `${slot.y} px`;
+      document.getElementById("readoutYUp").textContent = `${slot.yUp} px`;
 
-      // Slot info
       document.getElementById("slotLabel").textContent = `SLOT X${state.activeSlot + 1}`;
-      document.getElementById("slotNameInput").value = slot.name;
+      if (document.activeElement !== document.getElementById("slotNameInput")) {
+        document.getElementById("slotNameInput").value = slot.name;
+      }
 
-      const slotBtns = document.querySelectorAll("#slotsGrid .slot-btn");
-      slotBtns.forEach((btn, idx) => {
+      document.querySelectorAll("#slotsGrid .slot-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", idx === state.activeSlot);
       });
 
-      // Radar dot position
-      // X: -50..50 maps to 12%..88% (center 50%)
-      // Y: 0..150 maps to 50%..88% (or -150..150 around center; in screenshot 0,70 is slightly below center)
+      // Radar: Green dot below center = Pull Down, Orange dot above center = Pull Up
       const normX = 50 + (slot.x / 50) * 38;
-      const normY = 50 + (slot.y / 150) * 38;
-      const dot = document.getElementById("radarDot");
-      dot.style.left = `${Math.max(10, Math.min(90, normX))}%`;
-      dot.style.top = `${Math.max(10, Math.min(90, normY))}%`;
+      const normYDown = 50 + (slot.y / 150) * 38;
+      const normYUp = 50 - (slot.yUp / 150) * 38;
 
-      syncBackend();
+      const dotDown = document.getElementById("radarDotDown");
+      dotDown.style.left = `${Math.max(10, Math.min(90, normX))}%`;
+      dotDown.style.top = `${Math.max(50, Math.min(90, normYDown))}%`;
+
+      const dotUp = document.getElementById("radarDotUp");
+      dotUp.style.left = `${Math.max(10, Math.min(90, normX))}%`;
+      dotUp.style.top = `${Math.max(10, Math.min(50, normYUp))}%`;
+
+      if (!skipSync) syncBackend(true);
+    }
+
+    function toggleDualMode() {
+      state.dualMode = state.dualMode === "alternate" ? "net" : "alternate";
+      renderUI();
+      showToast(state.dualMode === "alternate"
+        ? "โหมดสลับดึงลง+ดึงขึ้นความถี่สูง (ล็อกเป้านิ่ง)"
+        : "โหมดหักล้างสมดุล (แรงดึงลง - แรงดึงขึ้น)");
+    }
+
+    function triggerTestPull(mode) {
+      fetch("/api/test_pull", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode })
+      }).catch(() => {});
+      const msgMap = {
+        down: "🎯 กำลังทดสอบ: ⬇ ดึงลงอย่างเดียว (0.8 วินาที)",
+        up: "🎯 กำลังทดสอบ: ⬆ ดึงขึ้นอย่างเดียว (0.8 วินาที)",
+        both: "🎯 กำลังทดสอบ: ⬇ดึงลง + ⬆ดึงขึ้น พร้อมกัน (0.8 วินาที)"
+      };
+      showToast(msgMap[mode] || msgMap.both);
     }
 
     function onSliderChange() {
       const slot = state.slots[state.activeSlot];
       slot.x = parseInt(document.getElementById("sliderX").value, 10);
       slot.y = parseInt(document.getElementById("sliderY").value, 10);
+      slot.yUp = parseInt(document.getElementById("sliderYUp").value, 10);
       slot.tick = parseInt(document.getElementById("sliderTick").value, 10);
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
       renderUI();
     }
 
@@ -1397,7 +1362,9 @@
       const slot = state.slots[state.activeSlot];
       if (field === 'x') slot.x = Math.max(-50, Math.min(50, slot.x + delta));
       if (field === 'y') slot.y = Math.max(0, Math.min(150, slot.y + delta));
+      if (field === 'yUp') slot.yUp = Math.max(0, Math.min(150, (slot.yUp || 0) + delta));
       if (field === 'tick') slot.tick = Math.max(1, Math.min(50, slot.tick + delta));
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
       renderUI();
     }
 
@@ -1408,33 +1375,30 @@
 
     function onSlotNameChange() {
       state.slots[state.activeSlot].name = document.getElementById("slotNameInput").value;
-      syncBackend();
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
+      syncBackend(true);
     }
 
     function toggleSystem() {
       state.enabled = !state.enabled;
-      if (state.soundEnabled) playBeep(state.enabled ? 880 : 440);
       renderUI();
     }
 
     function toggleAdsMode() {
       state.requireAds = !state.requireAds;
-      document.getElementById("adsSwitch").className = state.requireAds ? "switch on" : "switch off";
-      const adsBtn = document.getElementById("adsQuickBtn");
-      if (adsBtn) {
-        adsBtn.textContent = state.requireAds ? "โหมด: คลิกขวา+คลิกซ้าย" : "โหมด: คลิกซ้ายดึงทันที";
-      }
-      syncBackend();
+      showToast(state.requireAds ? "โหมด: คลิกขวาเล็ง + คลิกซ้าย" : "โหมด: คลิกซ้ายค้างทำงานทันที");
+      renderUI();
     }
 
     function toggleSoundMode() {
       state.soundEnabled = !state.soundEnabled;
       document.getElementById("soundSwitch").className = state.soundEnabled ? "switch on" : "switch off";
+      syncBackend(true);
     }
 
     function startListeningHotkey() {
       listeningHotkey = true;
-      renderUI();
+      renderUI(true);
     }
 
     window.addEventListener("keydown", (e) => {
@@ -1443,7 +1407,7 @@
         state.hotkey = e.key === " " ? "Space" : e.key;
         listeningHotkey = false;
         renderUI();
-        showToast(`ตั้งค่าคีย์ลัดเป็นปุ่ม ${state.hotkey}`);
+        showToast(`ตั้งคีย์ลัดเป็นปุ่ม ${state.hotkey}`);
         return;
       }
       if (e.key.toLowerCase() === state.hotkey.toLowerCase() && document.activeElement.tagName !== "INPUT") {
@@ -1452,23 +1416,27 @@
       }
     });
 
-    // Interactive Radar Dragging
     const radarCircle = document.getElementById("radarCircle");
     let draggingRadar = false;
 
     function updateRadarFromPointer(e) {
       const rect = radarCircle.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width;   // 0..1
-      const relY = (e.clientY - rect.top) / rect.height;   // 0..1
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
 
-      // Map X from 0.12..0.88 -> -50..50
       const rawX = Math.round(((relX - 0.5) / 0.38) * 50);
-      // Map Y from 0.50..0.88 -> 0..150
-      const rawY = Math.round(((relY - 0.5) / 0.38) * 150);
+      const signedY = Math.round(((relY - 0.5) / 0.38) * 150);
 
       const slot = state.slots[state.activeSlot];
       slot.x = Math.max(-50, Math.min(50, rawX));
-      slot.y = Math.max(0, Math.min(150, rawY));
+      if (signedY < 0) {
+        // Dragging in upper half adjusts Pull Up (Orange dot)
+        slot.yUp = Math.min(150, Math.abs(signedY));
+      } else {
+        // Dragging in lower half adjusts Pull Down (Green dot)
+        slot.y = Math.min(150, signedY);
+      }
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
       renderUI();
     }
 
@@ -1491,23 +1459,32 @@
         ...defaultSlots[state.activeSlot],
         name: state.slots[state.activeSlot].name
       };
+      localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
       renderUI();
-      showToast(state.lang === "th" ? "รีเซ็ตค่าสล็อตปัจจุบันแล้ว" : "Current slot reset");
+      showToast("รีเซ็ตค่าสล็อตปัจจุบันแล้ว");
     }
 
     function saveConfig() {
       localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
       syncBackend(true);
-      showToast(state.lang === "th" ? "บันทึกการตั้งค่าเรียบร้อยแล้ว" : "Configuration saved!");
+      const slotName = state.slots[state.activeSlot].name;
+      showToast(`บันทึกค่า SLOT X${state.activeSlot + 1} (${slotName}) สำเร็จ!`);
     }
 
     function exportConfig() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.slots, null, 2));
+      const payload = {
+        hotkey: state.hotkey,
+        requireAds: state.requireAds,
+        dualMode: state.dualMode,
+        activeSlot: state.activeSlot,
+        slots: state.slots
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
       const dlAnchor = document.createElement("a");
       dlAnchor.setAttribute("href", dataStr);
-      dlAnchor.setAttribute("download", "maddox_presets.json");
+      dlAnchor.setAttribute("download", "softtrick_config.json");
       dlAnchor.click();
-      showToast("Exported maddox_presets.json");
+      showToast("ส่งออกไฟล์ softtrick_config.json แล้ว");
     }
 
     function importConfig() {
@@ -1523,25 +1500,17 @@
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed) && parsed.length === 8) {
             state.slots = parsed;
-            saveConfig();
-            renderUI();
-            showToast("นำเข้าไฟล์ตั้งค่าสำเร็จ!");
+          } else if (parsed && Array.isArray(parsed.slots)) {
+            state.slots = parsed.slots;
           }
+          saveConfig();
+          renderUI();
+          showToast("นำเข้าไฟล์ตั้งค่าสำเร็จ!");
         } catch (err) {
           showToast("ไฟล์ JSON ไม่ถูกต้อง");
         }
       };
       reader.readAsText(file);
-    }
-
-    function setLang(lang) {
-      state.lang = lang;
-      document.getElementById("btnLangTha").classList.toggle("active", lang === "th");
-      document.getElementById("btnLangEng").classList.toggle("active", lang === "en");
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
-      });
     }
 
     function switchTab(tabId, btnEl) {
@@ -1556,24 +1525,10 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    function playBeep(freq) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 90);
-      } catch (_) {}
-    }
-
-    function syncBackend(persist = false) {
+    function syncBackend(persist = true) {
       const slot = state.slots[state.activeSlot];
       fetch("/api/state", {
         method: "POST",
@@ -1583,21 +1538,71 @@
           hotkey: state.hotkey,
           activeSlot: state.activeSlot,
           requireAds: state.requireAds,
+          dualMode: state.dualMode,
           soundEnabled: state.soundEnabled,
           x: slot.x,
           y: slot.y,
+          yUp: slot.yUp || 0,
           tick: slot.tick,
           slots: persist ? state.slots : undefined
         })
       }).catch(() => {});
     }
 
-    // Poll backend state so global hardware hotkeys (Home, F1-F8) update UI immediately
+    fetch("/api/state")
+      .then(r => r.json())
+      .then(data => {
+        if (Array.isArray(data.slots) && data.slots.length === 8) {
+          state.slots = data.slots;
+          localStorage.setItem("maddox_slots", JSON.stringify(state.slots));
+        }
+        if (typeof data.enabled === "boolean") state.enabled = data.enabled;
+        if (typeof data.activeSlot === "number") state.activeSlot = data.activeSlot;
+        if (typeof data.requireAds === "boolean") state.requireAds = data.requireAds;
+        if (data.dualMode) state.dualMode = data.dualMode;
+        if (data.hotkey) state.hotkey = data.hotkey;
+        renderUI(true);
+      })
+      .catch(() => renderUI(true));
+
     setInterval(() => {
       if (draggingRadar) return;
       fetch("/api/state")
         .then(r => r.json())
         .then(data => {
+          const mon = document.getElementById("liveMonitor");
+          const monTxt = document.getElementById("liveMonitorText");
+          const slot = state.slots[state.activeSlot] || { y: 60, yUp: 15 };
+
+          const hookBadge = document.getElementById("hookBadge");
+          if (hookBadge) {
+            if (data.desktopAccess) {
+              hookBadge.textContent = "★ MOUSE HOOK OK";
+              hookBadge.style.color = "#4ade80";
+              hookBadge.style.borderColor = "#22c55e";
+            } else {
+              hookBadge.textContent = "⚠ เปิดจาก SoftTrick.exe";
+              hookBadge.style.color = "#fbbf24";
+              hookBadge.style.borderColor = "#f59e0b";
+            }
+          }
+
+          if (data.isPulling) {
+            if (data.activePhase === "both") {
+              mon.className = "live-monitor pulling-both";
+              monTxt.textContent = `⚡ กำลังดึงคู่: ⬇ลง ${slot.y}px + ⬆ขึ้น ${slot.yUp || 0}px`;
+            } else if (data.activePhase === "up") {
+              mon.className = "live-monitor pulling-up";
+              monTxt.textContent = `⚡ กำลังดึงขึ้น ⬆ (${slot.yUp || 0} px)`;
+            } else {
+              mon.className = "live-monitor pulling-down";
+              monTxt.textContent = `⚡ กำลังดึงลง ⬇ (${slot.y} px)`;
+            }
+          } else {
+            mon.className = "live-monitor";
+            monTxt.textContent = state.enabled ? "● พร้อมดึงคู่ (คลิกซ้ายค้าง)" : "○ ปิดระบบอยู่ (กด Home)";
+          }
+
           let changed = false;
           if (typeof data.enabled === "boolean" && data.enabled !== state.enabled) {
             state.enabled = data.enabled;
@@ -1607,17 +1612,15 @@
             state.activeSlot = data.activeSlot;
             changed = true;
           }
-          if (changed) renderUI();
+          if (changed) renderUI(true);
         })
         .catch(() => {});
-    }, 300);
+    }, 150);
 
     function closeApp() {
       fetch("/api/shutdown", { method: "POST" }).catch(() => {});
       window.close();
     }
-
-    renderUI();
   </script>
 </body>
 </html>
