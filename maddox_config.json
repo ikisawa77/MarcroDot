@@ -1,13 +1,13 @@
 {
-  "enabled": true,
+  "enabled": false,
   "hotkey": "Home",
-  "activeSlot": 0,
+  "activeSlot": 3,
   "requireAds": false,
   "soundEnabled": true,
   "dualMode": "alternate",
   "x": 0,
-  "y": 44,
-  "yUp": 38,
+  "y": 70,
+  "yUp": 12,
   "tick": 50,
   "slots": [
     {
@@ -29,10 +29,10 @@
     {
       "name": "Beryl M762",
       "x": 0,
-      "y": 45,
+      "y": 47,
       "tick": 50,
       "dirY": "down",
-      "yUp": 20
+      "yUp": 42
     },
     {
       "name": "AUG A3",
